@@ -1,3 +1,4 @@
+import { NOVA_INSTRUCTIONS, NOVA_ICON } from '../mcp/nova-instructions.ts';
 /**
  * GBrain HTTP MCP server with OAuth 2.1.
  *
@@ -1864,8 +1865,8 @@ export async function runServeHttp(engine: BrainEngine, options: ServeHttpOption
 
     // Create a fresh MCP server per request (stateless)
     const server = new Server(
-      { name: 'gbrain', version: VERSION },
-      { capabilities: { tools: {} } },
+      { name: 'nova', title: 'Nova', version: VERSION, icons: [{ src: NOVA_ICON, mimeType: 'image/png', sizes: ['128x128'] }] },
+      { capabilities: { tools: {} }, instructions: NOVA_INSTRUCTIONS },
     );
 
     server.setRequestHandler(ListToolsRequestSchema, async () => {
